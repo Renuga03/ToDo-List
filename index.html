@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish TODO List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a2e;
+            color: #e4e4e4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #2a2a44;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 500px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            color: #fff;
+            margin-bottom: 0.5em;
+            letter-spacing: 1px;
+        }
+        h2 {
+            font-size: 1.5em;
+            color: #c4c4c4;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        #addtask {
+            width: calc(100% - 100px);
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #3e3e5e;
+            color: #fff;
+            font-size: 1em;
+            outline: none;
+            margin-right: 10px;
+        }
+        #addtask::placeholder {
+            color: #888;
+        }
+        #btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #6a5acd, #a020f0);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        #btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(106, 90, 205, 0.4);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-top: 20px;
+        }
+        li {
+            background-color: #3e3e5e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.2s ease;
+        }
+        li:hover {
+            background-color: #4c4c70;
+        }
+        li button {
+            background: none;
+            border: none;
+            color: #f0f0f0;
+            font-size: 1em;
+            cursor: pointer;
+            text-align: left;
+            flex-grow: 1;
+        }
+        li button:focus {
+            outline: none;
+        }
+        #done li {
+            background-color: #2b3a42;
+            text-decoration: line-through;
+            color: #aaa;
+            box-shadow: none;
+        }
+        #done li:hover {
+            background-color: #2b3a42;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>TODO LIST</h1>
+        <ul id="addlist"></ul>
+
+        <div>
+            <input id="addtask" type="text" placeholder="Add a new task...">
+            <button id="btn">Add</button>
+        </div>
+
+        <h2>Completed Tasks</h2>
+        <ul id="done"></ul>
+
+        <script>
+            let task = document.getElementById('addtask');
+            let btn = document.getElementById('btn');
+            let addlist = document.getElementById('addlist');
+            let done = document.getElementById('done');
+
+            let list = [];
+
+            btn.addEventListener('click', (event) => {
+                const taskValue = task.value.trim();
+                if (taskValue === '') {
+                    return; // Do nothing if the input is empty
+                }
+                
+                // Add the task value to the list array
+                list.push(taskValue);
+                
+                // Get the current index of the newly added item
+                const newId = list.length - 1;
+
+                // Create the new list item with the correct ID and onclick function
+                addlist.innerHTML += `<li id="${newId}">
+                                        <button onclick="complete(${newId})">${taskValue}</button>
+                                      </li>`;
+                
+                // Clear the input field
+                task.value = '';
+            });
+
+            function complete(id) {
+                // Check if the item still exists before trying to move it
+                if (document.getElementById(id)) {
+                    // Add the task to the "Completed" list
+                    done.innerHTML += `<li>${list[id]}</li>`;
+                    
+                    // Remove the item from the "TODO" list
+                    document.getElementById(id).remove();
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+
+<html>
+
+    <head>
+
+        <title> TODO LIST</title>
+
+    </head>
+
+    <body>
+
+        <h1>TODO LIST</h1>
+
+        <ul id="addlist"></ul>
+
+
+
+        <input id="addtask" type="text">
+
+        <button id="btn">Add Task</button>
+
+
+
+        <h2>Completed Tasks</h2>
+
+        <ul id="done"></ul>
+
+
+
+        <script>
+
+            let task=document.getElementById('addtask');
+
+            let btn=document.getElementById('btn');
+
+            let addlist=document.getElementById('addlist');
+
+            let done=document.getElementById('done');
+
+
+
+            let list=new Array();
+
+            btn.addEventListener('click', (event)=>{
+
+                     list.push(task.value);
+
+                    addlist.innerHTML +='<li id="'+(list.length-1)+'"><button onclick="complete('+(list.length-1)+')">'+task.value+'</button></li>';
+
+                    task.value='';
+
+            })
+
+             function complete(id){
+
+                done.innerHTML+='<li>'+list[id]+'</li>';
+
+                document.getElementById(id).style.display="none";
+
+
+
+             }
+
+        </script>
+
+       
+
+    </body>
+
+</html>
+-->
